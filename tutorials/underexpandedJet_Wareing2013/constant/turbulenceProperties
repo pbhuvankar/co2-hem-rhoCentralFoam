@@ -1,0 +1,20 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+
+// Standard k-epsilon (Launder-Spalding), no compressibility correction. Wareing et al. (2013) use a
+// compressibility-corrected k-epsilon. The solver adds mut to the real CO2 mu (muEff = mu + mut) and
+// uses lambda_t = cp*mut/0.85; the model's own molecular term (DkEff, wall functions) sees the
+// placeholder mu = 1.5e-5 from constant/thermophysicalProperties.
+simulationType  RAS;
+
+RAS
+{
+    RASModel        kEpsilon;
+    turbulence      on;
+    printCoeffs     on;
+}

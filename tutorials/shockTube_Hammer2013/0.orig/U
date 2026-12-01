@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Shock tube with dry-ice formation (Hammer, Ervik & Munkejord 2013, Ind. Eng. Chem.
+  Res. 52, 9965); reproduced in Bhuvankar et al. 2023 (IJGGC 127, 103921), Sec. 3.3 / Fig. 7.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volVectorField;
+    object U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (0 0 0);
+boundaryField
+{
+    left   { type noSlip; }
+    right  { type noSlip; }
+    sides  { type empty; }
+}

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Under-expanded CO2 jet (Wareing et al. 2013, AIChE J. 59, 3928), 2D axisymmetric wedge, k-epsilon.
+# Usage: ./Allrun [nProcs] [cells per nozzle diameter]
+#   nProcs  default 16 (system/decomposeParDict is set up for 16: simple 4 1 4). 1 = serial.
+#   N       default 32 (as in the paper). N = 16 gives a quick, coarse mesh.
+# The default case (N = 32, 63,504 cells) takes ~4-6 h on 16 cores; serial is ~30 h or more.
+cd "${0%/*}" || exit 1
+../linkTables || exit 1
+NP=${1:-16}
+N=${2:-32}
+
+rm -rf 0 [1-9]* 0.[0-9]* [0-9]e-* processor* && cp -r 0.orig 0
+python3 system/genBlockMeshDict.py "$N"
+blockMesh  > log.blockMesh 2>&1
+checkMesh  > log.checkMesh 2>&1
+
+export FOAM_SIGFPE=false
+if [ "$NP" -gt 1 ]; then
+    if [ "$NP" -ne 16 ]; then   # the (4 1 4) simple split only fits 16 ranks
+        foamDictionary -entry numberOfSubdomains -set "$NP" system/decomposeParDict > /dev/null
+        foamDictionary -entry method -set scotch system/decomposeParDict > /dev/null
+    fi
+    decomposePar > log.decomposePar 2>&1
+    mpirun -np "$NP" co2RhoCentralFoam -parallel > log.co2RhoCentralFoam 2>&1
+    reconstructPar > log.reconstructPar 2>&1
+else
+    co2RhoCentralFoam > log.co2RhoCentralFoam 2>&1
+fi
+
+# Cell centres for the Python postprocessing (postproc/load.py)
+postProcess -func writeCellCentres -latestTime > log.writeCellCentres 2>&1

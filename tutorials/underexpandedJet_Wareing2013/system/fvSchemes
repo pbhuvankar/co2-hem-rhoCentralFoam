@@ -1,0 +1,59 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+// Scheme choice (verified against PARIS and a mesh-convergence study, Nov 2026):
+//  - Kurganov/Tadmor + vanLeer: van Leer reconstructs rho, e, p independently and, across the
+//    EOS's phase-boundary kinks, creates a spurious low-p/low-T pocket at x~55-58 m that does NOT
+//    shrink with mesh refinement (0.13 MPa vs ~0.29 MPa), plus wiggles near the contact.
+//  - 1st-order (upwind) + Kurganov = PARIS's 1st-order HLL scheme; reproduces PARIS within a cell,
+//    but is diffusive (shocked-gas T 324 K at 1000 cells -> 327 K at 4000 cells).
+//  - Tadmor + Minmod (below): no pocket, no contact wiggles, and at 1000 cells matches the
+//    4000-cell 1st-order solution.
+fluxScheme      Tadmor;
+
+ddtSchemes
+{
+    default         Euler;
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    default         none;
+    div(phi,k)              bounded Gauss upwind;
+    div(phi,epsilon)        bounded Gauss upwind;
+    div(tauMC)              Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+    reconstruct(rho)    Minmod;
+    reconstruct(U)      MinmodV;
+    reconstruct(p)      Minmod;
+    reconstruct(e)      Minmod;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+wallDist
+{
+    method meshWave;
+}

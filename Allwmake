@@ -1,0 +1,24 @@
+#!/bin/bash
+# Builds the CO2 EOS library (solver/lib/libco2eos.a) and then the co2RhoCentralFoam solver.
+# Needs: OpenFOAM v2312 sourced, gfortran, LAPACK and BLAS.
+# On a cluster without system LAPACK/BLAS, edit the last line of solver/co2RhoCentralFoam/Make/options
+# (e.g. -L/path/to/lapack -llapack -lrefblas).
+set -e
+cd "${0%/*}"
+ROOT="$(pwd)"
+FC="${FC:-gfortran}"
+
+LIBDIR="$ROOT/solver/lib"
+mkdir -p "$LIBDIR"
+cd "$LIBDIR"
+rm -f ./*.o ./*.mod libco2eos.a
+for f in fang CO2solid CO2EOS_OpenFOAM; do
+    "$FC" -c -O2 -Wno-argument-mismatch "$ROOT/src/eos/$f.f90"
+done
+ar rcs libco2eos.a fang.o CO2solid.o CO2EOS_OpenFOAM.o
+echo "Built $LIBDIR/libco2eos.a"
+
+# wmake does not notice a changed static library, so always rebuild the solver from clean.
+cd "$ROOT/solver/co2RhoCentralFoam"
+wclean
+wmake

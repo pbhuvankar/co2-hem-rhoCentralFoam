@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Shock tube with dry-ice formation (Hammer, Ervik & Munkejord 2013, Ind. Eng. Chem.
+  Res. 52, 9965); reproduced in Bhuvankar et al. 2023 (IJGGC 127, 103921), Sec. 3.3 / Fig. 7.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application     co2RhoCentralFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.06;          // comparison time in the paper (Fig. 7)
+deltaT          1e-6;
+writeControl    adjustableRunTime;
+writeInterval   0.01;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+adjustTimeStep  yes;
+maxCo           0.2;           // rhoCentralFoam Co = a*dt/(2dx) at rest, so 0.2 = acoustic CFL 0.4.
+                               // maxCo 0.4 (CFL 0.8) goes unstable in the stiff liquid by t~30 ms.
+maxDeltaT       1e-4;

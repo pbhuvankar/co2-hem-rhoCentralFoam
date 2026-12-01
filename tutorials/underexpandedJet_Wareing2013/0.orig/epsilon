@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Under-expanded CO2 jet (Wareing, Woolley, Fairweather & Falle 2013, AIChE J. 59, 3928).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class volScalarField; object epsilon; }
+
+// Inlet: mixing length 0.07 d = 7e-5 m (d = 1 mm, same as the Setup2 runs)
+// -> epsilon = Cmu^0.75 k^1.5 / l = 0.1643 * 0.769^1.5 / 7e-5 = 1.58e3 m2/s3.
+// Ambient: epsilon = 1e-3, so nut = Cmu k^2/epsilon ~ 1e-10 m2/s (negligible).
+dimensions      [0 2 -3 0 0 0 0];
+internalField   uniform 1e-3;
+
+boundaryField
+{
+    inlet       { type turbulentMixingLengthDissipationRateInlet; mixingLength 7e-5; value uniform 1584; }
+    plate       { type epsilonWallFunction; value uniform 1e-3; }
+    outlet      { type inletOutlet; inletValue uniform 1e-3; value uniform 1e-3; }
+    farfield    { type inletOutlet; inletValue uniform 1e-3; value uniform 1e-3; }
+    wedgeNeg    { type wedge; }
+    wedgePos    { type wedge; }
+}

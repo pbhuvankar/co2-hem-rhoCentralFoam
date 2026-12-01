@@ -1,0 +1,10 @@
+#!/bin/bash
+# Shock tube with dry-ice formation (Hammer et al. 2013; Bhuvankar et al. 2023, Sec. 3.3 / Fig. 7).
+# Serial, ~1 min on 1 core.
+cd "${0%/*}" || exit 1
+../linkTables || exit 1
+
+rm -rf 0 [1-9]* 0.[0-9]* && cp -r 0.orig 0
+blockMesh      > log.blockMesh 2>&1
+setFields      > log.setFields 2>&1
+FOAM_SIGFPE=false co2RhoCentralFoam > log.co2RhoCentralFoam 2>&1

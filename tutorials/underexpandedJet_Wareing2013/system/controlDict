@@ -1,0 +1,23 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Under-expanded CO2 jet (Wareing, Woolley, Fairweather & Falle 2013, AIChE J. 59, 3928).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+
+application     co2RhoCentralFoam;
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         3e-4;          // laminar run was steady from ~50 us; same end time for a like-for-like comparison
+deltaT          1e-9;
+writeControl    adjustableRunTime;
+writeInterval   1e-5;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+adjustTimeStep  yes;
+maxCo           0.2;           // same as the shock tube (acoustic CFL 0.4); 0.4 was unstable there
+maxDeltaT       1e-6;

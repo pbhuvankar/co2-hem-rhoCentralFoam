@@ -1,0 +1,11 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+
+// Turbulence disabled for diagnostic run (isolating turbulence as the cause
+// of the blow-up seen at t~9e-5 s / t~1.5e-4 s in the kEpsilon runs).
+simulationType  laminar;

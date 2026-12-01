@@ -1,0 +1,33 @@
+# Large EOS tables: distributed as a GitHub release asset (see README)
+data/Integrated.dat
+data/DryIce.dat
+data/*.tar.gz
+
+# Build products
+*.o
+*.mod
+*.a
+solver/lib/
+solver/co2RhoCentralFoam/Make/linux64*/
+lnInclude/
+
+# OpenFOAM run output (tutorials ship 0.orig, constant, system only)
+tutorials/*/0/
+tutorials/*/[1-9]*/
+tutorials/*/0.[0-9]*/
+tutorials/*/[0-9]e-*/
+tutorials/*/processor*/
+tutorials/*/constant/polyMesh/
+tutorials/*/postProcessing/
+tutorials/*/EnSight/
+tutorials/*/*.dat
+tutorials/*/log.*
+tutorials/*/*.foam
+*.tar.gz
+slurm-*.out
+
+# Python / editors
+__pycache__/
+*.pyc
+.DS_Store
+*~

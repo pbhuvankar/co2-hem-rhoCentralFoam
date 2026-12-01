@@ -1,0 +1,15 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Under-expanded CO2 jet (Wareing et al. 2013), 16-core decomposition.
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class dictionary; object decomposeParDict; }
+
+numberOfSubdomains 16;
+
+// simple = sort cell centres along each direction and split into EQUAL CELL COUNTS, so on this
+// tensor-product (r x z) mesh 4 x 4 gives exactly 63 x 63 cells per rank, despite the grading.
+// x ~ r, z = axis; y is the 1-cell wedge direction and must stay 1.
+method          simple;
+simpleCoeffs
+{
+    n           (4 1 4);
+}

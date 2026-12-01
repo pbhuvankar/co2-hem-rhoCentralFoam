@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Under-expanded CO2 jet (Wareing, Woolley, Fairweather & Falle 2013, AIChE J. 59, 3928).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class volScalarField; object k; }
+
+// Inlet: 1 % turbulence intensity on |U| = 71.62 m/s -> k = 1.5*(0.01*71.62)^2 = 0.769 m2/s2.
+// Ambient: quiescent CO2, k = 1e-6 (as in the Setup2 kEpsilon runs). Backflow at the open
+// boundaries brings in ambient k only, matching the inletOutlet treatment of rho and e.
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 1e-6;
+
+boundaryField
+{
+    inlet       { type turbulentIntensityKineticEnergyInlet; intensity 0.01; value uniform 0.769; }
+    plate       { type kqRWallFunction; value uniform 1e-6; }
+    outlet      { type inletOutlet; inletValue uniform 1e-6; value uniform 1e-6; }
+    farfield    { type inletOutlet; inletValue uniform 1e-6; value uniform 1e-6; }
+    wedgeNeg    { type wedge; }
+    wedgePos    { type wedge; }
+}

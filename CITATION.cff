@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the EOS papers listed under references."
+title: "co2-hem-rhoCentralFoam: an OpenFOAM solver for CO2 flows with solid-liquid-gas phase change"
+authors:
+  - family-names: Bhuvankar
+    given-names: Pramod
+    affiliation: "Lawrence Berkeley National Laboratory"
+license: GPL-3.0-only
+repository-code: "https://github.com/pbhuvankar/co2-hem-rhoCentralFoam"
+references:
+  - type: article
+    title: "A framework to simulate the blowout of CO2 through wells in geologic carbon storage"
+    authors:
+      - family-names: Bhuvankar
+        given-names: Pramod
+      - family-names: Cihan
+        given-names: Abdullah
+      - family-names: Birkholzer
+        given-names: Jens
+    journal: "International Journal of Greenhouse Gas Control"
+    volume: 127
+    start: 103921
+    year: 2023
+    doi: 10.1016/j.ijggc.2023.103921
+  - type: article
+    title: "Localized cooling during dense-phase CO2 decompression through millimeter-scale holes"
+    authors:
+      - family-names: Bhuvankar
+        given-names: Pramod
+      - family-names: Cihan
+        given-names: Abdullah
+    notes: "Preprint, under revision"
+    url: "https://ssrn.com/abstract=7271155"
+    publisher:
+      name: SSRN
+  - type: article
+    title: "An accurate and efficient look-up table equation of state for two-phase compressible flow simulations of carbon dioxide"
+    authors:
+      - family-names: Fang
+        given-names: Yu
+      - family-names: De Lorenzo
+        given-names: Marco
+      - family-names: Lafon
+        given-names: Philippe
+      - family-names: Poncet
+        given-names: Sébastien
+      - family-names: Bartosiewicz
+        given-names: Yann
+    journal: "Industrial & Engineering Chemistry Research"
+    volume: 57
+    start: 7676
+    end: 7691
+    year: 2018
+    doi: 10.1021/acs.iecr.8b00507

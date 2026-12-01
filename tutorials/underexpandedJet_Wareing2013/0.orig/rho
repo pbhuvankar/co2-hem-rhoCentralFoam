@@ -1,0 +1,17 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Under-expanded CO2 jet (Wareing, Woolley, Fairweather & Falle 2013, AIChE J. 59, 3928).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class volScalarField; object rho; }
+
+dimensions      [1 -3 0 0 0 0 0];
+internalField   uniform 1.835234;
+
+boundaryField
+{
+    inlet       { type fixedValue; value uniform 314.88010; }
+    plate       { type zeroGradient; }
+    outlet      { type inletOutlet; inletValue uniform 1.835234; value uniform 1.835234; }
+    farfield    { type inletOutlet; inletValue uniform 1.835234; value uniform 1.835234; }
+    wedgeNeg    { type wedge; }
+    wedgePos    { type wedge; }
+}

@@ -1,0 +1,18 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+// p and T are overwritten every step from EOS(rho, e) on cells AND boundary faces (propCalc.H); the BC type only needs to exist.
+  Under-expanded CO2 jet (Wareing, Woolley, Fairweather & Falle 2013, AIChE J. 59, 3928).
+\*---------------------------------------------------------------------------*/
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 290;
+
+boundaryField
+{
+    inlet       { type calculated; value uniform 290; }
+    plate       { type calculated; value uniform 290; }
+    outlet      { type calculated; value uniform 290; }
+    farfield    { type calculated; value uniform 290; }
+    wedgeNeg    { type wedge; }
+    wedgePos    { type wedge; }
+}
