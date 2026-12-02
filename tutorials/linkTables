@@ -1,8 +1,11 @@
 #!/bin/bash
 # Links the five EOS tables from <repo>/data into the current case directory. The EOS reads them from
-# the run directory. Integrated.dat and DryIce.dat are not in git: see "EOS tables" in the top-level README.
+# the run directory. Integrated.dat and DryIce.dat are stored compressed in data/eos-tables.tar.gz.
 DATA="$(cd "$(dirname "${BASH_SOURCE[0]}")/../data" && pwd)"
+if [ ! -f "$DATA/Integrated.dat" ] || [ ! -f "$DATA/DryIce.dat" ]; then
+    tar -xzf "$DATA/eos-tables.tar.gz" -C "$DATA" || exit 1   # normally already done by Allwmake
+fi
 for f in Integrated.dat DryIce.dat Sg_speeds.dat pT_E_rho.dat out_state.dat; do
-    [ -f "$DATA/$f" ] || { echo "Missing $DATA/$f (see 'EOS tables' in the top-level README)"; exit 1; }
+    [ -f "$DATA/$f" ] || { echo "Missing $DATA/$f (see "EOS tables" in the top-level README)"; exit 1; }
     ln -sf "$DATA/$f" .
 done

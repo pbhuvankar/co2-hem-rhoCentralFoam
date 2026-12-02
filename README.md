@@ -17,7 +17,7 @@ dome, the triple point and the solid-gas (sublimation) region.
 | `src/eos/CO2solid.f90` | Solid-gas and triple-point (dry-ice) HEM extension, table-based (module `pEOS`) |
 | `src/eos/CO2EOS_OpenFOAM.f90` | Single-cell interface: (e, rho) -> (p, T, c, mu, k, cp, solid fraction, vapour quality), plus dT/drho and dT/de for heat conduction in (rho, e) form |
 | `solver/` | `co2RhoCentralFoam` (fork of `rhoCentralFoam`) and the headers that call the Fortran EOS |
-| `data/` | EOS look-up tables (the two large ones are downloaded separately, see below) |
+| `data/` | EOS look-up tables (the two large ones compressed in `eos-tables.tar.gz`, unpacked by `Allwmake`) |
 | `tutorials/shockTube_Hammer2013/` | 1D shock tube with dry-ice formation, compared with Bhuvankar et al. (2023) and Hammer et al. (2013) |
 | `tutorials/underexpandedJet_Wareing2013/` | 2D axisymmetric under-expanded jet, compared with Wareing et al. (2013) |
 
@@ -42,21 +42,20 @@ The approach of calling a Fortran EOS from `rhoCentralFoam` follows
 ./Allwmake
 ```
 
-This builds `solver/lib/libco2eos.a` from `src/eos/` and then `co2RhoCentralFoam` into `$FOAM_USER_APPBIN`. If
-LAPACK/BLAS are not installed system-wide (common on clusters), edit the last line of
+This unpacks the large EOS tables into `data/`, builds `solver/lib/libco2eos.a` from `src/eos/`, and then builds
+`co2RhoCentralFoam` into `$FOAM_USER_APPBIN`. If LAPACK/BLAS are not installed system-wide (common on clusters), edit the last line of
 `solver/co2RhoCentralFoam/Make/options`, e.g. `-L/path/to/lapack -llapack -lrefblas`.
 
 ## EOS tables
 
-The EOS reads five tables from the case directory; each tutorial's `Allrun` links them from `data/`.
-`Sg_speeds.dat`, `pT_E_rho.dat` and `out_state.dat` are in the repository. `Integrated.dat` (104 MB) and
-`DryIce.dat` (39 MB) are too large for git and are attached to the
-[GitHub release](https://github.com/pbhuvankar/co2-hem-rhoCentralFoam/releases) as `eos-tables.tar.gz`:
+The EOS reads five look-up tables from the case directory. They all live in `data/`, and each tutorial's `Allrun`
+links them into the case. `Sg_speeds.dat`, `pT_E_rho.dat` and `out_state.dat` are stored as they are. The two large
+tables, `Integrated.dat` (104 MB) and `DryIce.dat` (39 MB), are stored compressed as `data/eos-tables.tar.gz`
+(28 MB), because GitHub limits single files to 100 MB. `Allwmake` unpacks them into `data/` automatically, so a
+fresh clone needs no extra step. To unpack them by hand:
 
 ```bash
-cd data
-# download eos-tables.tar.gz from the latest release into data/, then:
-tar -xzf eos-tables.tar.gz
+tar -xzf data/eos-tables.tar.gz -C data
 ```
 
 ## Running the tutorials

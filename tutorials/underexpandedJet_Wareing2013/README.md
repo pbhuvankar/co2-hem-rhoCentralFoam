@@ -26,7 +26,7 @@ state round-trips through `CO2EOS_cell` to p = 2.7900 MPa, T = 264.99 K, c = 123
 
 ## Running
 
-Build the solver and download the EOS tables first (see the top-level [README](../../README.md)).
+Build the solver with `./Allwmake` in the repository root first; it also unpacks the EOS tables (see the top-level [README](../../README.md)).
 
 ```bash
 ./Allrun            # 16 MPI ranks, N = 32: about 4-6 h on 16 cluster cores

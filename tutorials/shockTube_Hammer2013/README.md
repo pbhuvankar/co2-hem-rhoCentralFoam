@@ -26,7 +26,7 @@ energy convention, `e = e_EOS + e_ref` with `e_ref = 506.78e3 J/kg`, so the valu
 
 ## Running
 
-Build the solver and download the EOS tables first (see the top-level [README](../../README.md)).
+Build the solver with `./Allwmake` in the repository root first; it also unpacks the EOS tables (see the top-level [README](../../README.md)).
 
 ```bash
 ./Allrun                    # links the EOS tables, then blockMesh, setFields, co2RhoCentralFoam: about 1100 steps, under a minute on 1 core

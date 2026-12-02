@@ -1,7 +1,6 @@
-# Large EOS tables: distributed as a GitHub release asset (see README)
+# Large EOS tables: committed compressed as data/eos-tables.tar.gz and unpacked by Allwmake
 data/Integrated.dat
 data/DryIce.dat
-data/*.tar.gz
 
 # Build products
 *.o
@@ -24,6 +23,7 @@ tutorials/*/*.dat
 tutorials/*/log.*
 tutorials/*/*.foam
 *.tar.gz
+!data/eos-tables.tar.gz
 slurm-*.out
 
 # Python / editors

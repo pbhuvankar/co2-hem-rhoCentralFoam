@@ -8,6 +8,12 @@ cd "${0%/*}"
 ROOT="$(pwd)"
 FC="${FC:-gfortran}"
 
+# Unpack the two large EOS tables (committed compressed) into data/, if not already there.
+if [ ! -f "$ROOT/data/Integrated.dat" ] || [ ! -f "$ROOT/data/DryIce.dat" ]; then
+    tar -xzf "$ROOT/data/eos-tables.tar.gz" -C "$ROOT/data"
+    echo "Unpacked EOS tables into $ROOT/data"
+fi
+
 LIBDIR="$ROOT/solver/lib"
 mkdir -p "$LIBDIR"
 cd "$LIBDIR"
