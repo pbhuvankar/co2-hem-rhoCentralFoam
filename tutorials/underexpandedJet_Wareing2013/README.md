@@ -13,12 +13,8 @@ a composite CO2 equation of state, and their axis profiles are used for comparis
 |---|---|
 | Reservoir | 10 MPa, 283 K (Wareing et al. 2013) |
 | Nozzle exit (inlet patch, z = 0, r < 0.5 d) | Their Table 2: 2.79 MPa, saturated, 82.43 % liquid by mass. rho = 314.88 kg/m3, e = 216455.6 J/kg, U = (0 0 71.62) m/s, all fixed every step |
-| Ambient | Pure CO2 gas, 0.1 MPa / 290 K: rho = 1.835234 kg/m3, e = 444463.1 J/kg |
 | Geometry | 2D axisymmetric wedge (half-angle 2.5 deg, axis = z), domain 20 d x 20 d, nozzle diameter d = 1 mm |
-| Mesh | `system/genBlockMeshDict.py N`: uniform d/N over 0-6 d, geometrically stretched to 20 d. N = 32 (default, as in the paper's finest AMR level): 63,504 cells |
-| Boundaries | plate (z = 0, r > 0.5 d): no-slip wall, wall functions. farfield (r = 20 d) and outlet (z = 20 d): zeroGradient U; `inletOutlet` on rho, e, k, epsilon, so only ambient CO2 can flow back in. p and T are `calculated`: the solver sets them from the EOS |
 | Turbulence | Standard k-epsilon (RAS `kEpsilon`). Inlet: 1 % intensity, mixing length 0.07 d (k = 0.769 m2/s2, epsilon = 1.58e3 m2/s3). Ambient k = 1e-6, epsilon = 1e-3 |
-| Schemes | As in the [shock tube](../shockTube_Hammer2013/README.md): Tadmor flux, Minmod limiter, `maxCo 0.2` |
 | End time | t = 300 us, written every 10 us |
 
 The solver's `e` uses the PARIS energy convention, `e = e_EOS + 506.78e3 J/kg` (see the shock-tube README). The inlet
@@ -42,9 +38,6 @@ scripts (`postProcess -func writeCellCentres -latestTime`). `system/decomposePar
 call `Allrun` from your batch script after sourcing OpenFOAM. `startFrom latestTime` lets a job that hits its time
 limit continue from the last written time: in that case run the solver step again instead of `Allrun`, which starts
 from scratch.
-
-The time step is about 1.9e-9 s on the N = 32 mesh (about 155,000 steps). It is set by the wedge faces of the cells
-on the axis, not by the flow (see "Known issues").
 
 ## Results: axis profiles vs Wareing et al. (2013)
 
