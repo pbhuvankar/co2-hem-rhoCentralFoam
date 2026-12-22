@@ -1,27 +1,24 @@
 # co2-hem-rhoCentralFoam
 
-A density-based compressible solver for CO2 flows with phase change down to the solid (dry-ice) region, built on
-OpenFOAM v2312. `co2RhoCentralFoam` is a fork of OpenFOAM's `rhoCentralFoam` in which the ideal-gas thermophysics are
-replaced by a homogeneous equilibrium model (HEM) equation of state for CO2 that covers liquid, gas, the liquid-gas
-dome, the triple point and the solid-gas (sublimation) region.
+A density-based compressible solver for CO2 flows with phase change including the solid (dry-ice) zone. It is built on
+OpenFOAM v2312. `co2RhoCentralFoam` is a fork of OpenFOAM's `rhoCentralFoam`. The ideal-gas thermodynamics are
+replaced by a Homogeneous Equilibrium Model (HEM) equation of state for CO2 covering liquid, gas, & solid zones.
 
 | Shock tube with dry-ice formation | Under-expanded CO2 jet |
 |---|---|
 | ![](tutorials/shockTube_Hammer2013/shocktube_t0.06_comparison.png) | ![](tutorials/underexpandedJet_Wareing2013/postproc/jet_contours.png) |
 
-## What is in this repository
+## Contents
 
-| Path | Contents |
-|---|---|
-| `src/eos/fang.f90` | Two-phase (liquid-gas) CO2 EOS: Span-Wagner (1996) evaluated through the look-up tables of Fang et al. (2018). Modified from [yufang67/CO2-look-up-table](https://github.com/yufang67/CO2-look-up-table) (Apache-2.0, see `src/eos/LICENSE-APACHE`) |
-| `src/eos/CO2solid.f90` | Solid-gas and triple-point (dry-ice) HEM extension, table-based (module `pEOS`) |
-| `src/eos/CO2EOS_OpenFOAM.f90` | Single-cell interface: (e, rho) -> (p, T, c, mu, k, cp, solid fraction, vapour quality), plus dT/drho and dT/de for heat conduction in (rho, e) form |
-| `solver/` | `co2RhoCentralFoam` (fork of `rhoCentralFoam`) and the headers that call the Fortran EOS |
-| `data/` | EOS look-up tables (the two large ones compressed in `eos-tables.tar.gz`, unpacked by `Allwmake`) |
-| `tutorials/shockTube_Hammer2013/` | 1D shock tube with dry-ice formation, compared with Bhuvankar et al. (2023) and Hammer et al. (2013) |
-| `tutorials/underexpandedJet_Wareing2013/` | 2D axisymmetric under-expanded jet, compared with Wareing et al. (2013) |
+- `src/eos/fang.f90` : Two-phase (liquid-gas) CO2 EOS: Span-Wagner (1996) evaluated through the look-up tables of Fang et al. (2018). Modified from [yufang67/CO2-look-up-table](https://github.com/yufang67/CO2-look-up-table) (Apache-2.0, see `src/eos/LICENSE-APACHE`); 
+- `src/eos/CO2solid.f90` : Solid-gas and triple-point (dry-ice) HEM extension, table-based (module `pEOS`).
+- `src/eos/CO2EOS_OpenFOAM.f90` : Single-cell interface: [p, T, c, \mu, k, cp, solid fraction, vapour quality] = f(e, \rho), plus dT/drho and dT/de for heat conduction in (\rho, e) form.
+- `solver/` : `co2RhoCentralFoam` (fork of `rhoCentralFoam`) and the headers that call the Fortran EOS.
+- `data/` : EOS look-up tables (the two large ones compressed in `eos-tables.tar.gz`, unpacked by `Allwmake`).
+- `tutorials/shockTube_Hammer2013/` : 1D shock tube with dry-ice formation, compared with Bhuvankar et al. (2023) and Hammer et al. (2013).
+- `tutorials/underexpandedJet_Wareing2013/` : 2D axisymmetric under-expanded jet, compared with Wareing et al. (2013).
 
-### How the EOS is coupled
+### EOS coupling mechanism
 
 The solver transports rho, rho U and rho E like `rhoCentralFoam`. After each step, `propCalc.H` calls the Fortran EOS
 cell by cell with (e, rho) and overwrites p, T, the sound speed c, the viscosity mu and the conductivity k in cells
@@ -67,15 +64,11 @@ cd tutorials/underexpandedJet_Wareing2013 && ./Allrun 16       # hours, 16 MPI r
 
 Each tutorial README describes the setup, the results and their limitations.
 
-## Limitations
+## Caveats
 
-- Single component: pure CO2 only (no air or impurities).
-- Homogeneous equilibrium: the phases share one velocity and temperature, and phase change is instantaneous.
-- The solid-gas table `DryIce.dat` has a lower pressure limit. Below it, the lookup clamps p and T at the table edge
-  (see the jet tutorial README).
-- Inviscid runs (mu = 0) diverge: the solver applies the U and e boundary corrections only in its viscous branch.
-- On wedge (axisymmetric) meshes the time step is limited by the wedge faces of the cells on the axis, about 3x
-  smaller than the flow requires.
+- Single component: pure CO2 only.
+- Homogeneous equilibrium assumption.
+- The solid-gas table `DryIce.dat` has a lower temperature limit.
 
 ## Citing
 
