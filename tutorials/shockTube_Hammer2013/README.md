@@ -16,7 +16,6 @@ Fig. 7 curves (extracted from the paper's PDF) and with Hammer et al. (2013).
 | Left state | 3 MPa, 250 K (compressed liquid): rho = 1051.0193 kg/m3 |
 | Right state | 0.1 MPa, 250 K (gas): rho = 2.1363 kg/m3 |
 | Mesh | 1000 uniform cells (dx = 0.1 m), 1D (`empty` side patches) |
-| Physics | Laminar; molecular viscosity and conductivity from the EOS (conduction changes T by < 1e-4 K here) |
 | End time | t = 0.06 s |
 
 Initial `rho` and `e` come from the EOS itself: Span-Wagner inverted at (p, T), then round-tripped through
@@ -39,14 +38,8 @@ python3 plot_comparison.py  # regenerates shocktube_t0.06_comparison(_zoom).png
 |---|---|---|
 | Method | Finite volume, density-based, conservative variables (rho, rho u, rho E) | Same (OpenFOAM `rhoCentralFoam` fork) |
 | **Convective flux** | **HLL approximate Riemann solver** (Toro et al. 1994), Davis wave speeds: S_L = min(u_i - c_i, u_i+1 - c_i+1), S_R = max(u_i + c_i, u_i+1 + c_i+1) | **Central scheme of Kurganov & Tadmor (2000)** (`fluxScheme Tadmor`), one symmetric local wave speed a = max\|u +/- c\| |
-| Face states (rho, u, e) | None: cell values go straight to the faces. **1st order** in space | **MUSCL-type reconstruction with Minmod TVD limiter**: 2nd order in smooth regions, 1st order at extrema and discontinuities |
-| Face pressure | Cell pressure from the EOS (always consistent with cell rho, e) | Reconstructed with Minmod, separately from rho and e |
-| Sound speed c | From the EOS, cell values | From the EOS (cell), reconstructed to faces with Minmod |
-| Viscous stress | Yes, explicit, 2nd-order central differences | Yes, implicit (Euler), 2nd-order central (`Gauss linear corrected`) |
 | Heat conduction | Yes, explicit, k dT/dx with T from the EOS | Yes, implicit, written in (rho, e) form: k dT/dx = k (dT/de de/dx + dT/drho drho/dx) |
 | Time integration | Explicit forward Euler, **1st order** | Explicit forward Euler for convection, **1st order** |
-| Time step | Fixed acoustic CFL: dt = 0.25 dx / (\|u\| + c) (plus a viscous limit) | `maxCo 0.2`. rhoCentralFoam's Courant number is half the acoustic one at rest, so this is an **acoustic CFL of 0.4** |
-| Overall order | 1st order in space and time | 2nd order in space (TVD), 1st order in time |
 
 ## Files
 
